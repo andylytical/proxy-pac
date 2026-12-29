@@ -10,15 +10,16 @@ function FindProxyForURL(url, host) {
   /* if ( shExpMatch( url, "*192.168*") ) */
 
   /* Local proxy ports */
-  var proxy_5700 = "SOCKS5 127.0.0.1:5700";
   var proxy_5701 = "SOCKS5 127.0.0.1:5701";
-  var proxy_5702 = "SOCKS5 127.0.0.1:5702";
   var proxy_5703 = "SOCKS5 127.0.0.1:5703";
-  var proxy_5704 = "SOCKS5 127.0.0.1:5704";
 
   if ( shExpMatch( host, "*.ncsa.illinois.edu" ) )
     return proxy_5701;
   if ( shExpMatch( host, "*.internal.ncsa.edu" ) )
+    return proxy_5701;
+  if ( shExpMatch( url, "*141.142*") )
+    return proxy_5701;
+  if ( shExpMatch( url, "*172.24*") )
     return proxy_5701;
 
   /* No match */
