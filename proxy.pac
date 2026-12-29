@@ -25,8 +25,10 @@ function FindProxyForURL(url, host) {
     return proxy_5700;
 
   /* Anything below here isn't needed when connected to VPN */
-  if (isInNet(myIpAddress(), "141.142.146.0", "255.255.255.0"))
-    return "DIRECT";
+  /*
+   * if (isInNet(myIpAddress(), "141.142.146.0", "255.255.255.0"))
+   * return "DIRECT";
+   */
 
   /* CERBERUS (5701) */
   var cerb_tunnel_hosts = [
@@ -96,7 +98,7 @@ function FindProxyForURL(url, host) {
     "web.illinois.edu",
   ];
   if ( ncsa_tunnel_hosts.includes( host ) )
-    return proxy_5703;
+    return proxy_5701;
 
   /* No match */
   return "DIRECT";
