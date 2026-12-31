@@ -1,6 +1,6 @@
 /* See also: */
 /* Info:    http://findproxyforurl.com/example-pac-file/ */
-/* Testing: https://thorsen.pm/proxyforurl */
+/* Testing: https://thorsenlabs.com/pac */
 function FindProxyForURL(url, host) {
  
   /* SAMPLES */
@@ -13,13 +13,15 @@ function FindProxyForURL(url, host) {
   var proxy_5701 = "SOCKS5 127.0.0.1:5701";
   var proxy_5703 = "SOCKS5 127.0.0.1:5703";
 
-  if ( shExpMatch( host, "*.ncsa.illinois.edu" ) )
-    return proxy_5701;
-  if ( shExpMatch( host, "*.internal.ncsa.edu" ) )
-    return proxy_5701;
-  if ( shExpMatch( url, "*141.142*") )
-    return proxy_5701;
-  if ( shExpMatch( url, "*172.24*") )
+  if (
+    shExpMatch( host, "*.ncsa.illinois.edu" )
+    ||
+    shExpMatch( host, "*.internal.ncsa.edu" )
+    ||
+    shExpMatch( url, "141.142*" )
+    ||
+    shExpMatch( url, "172.24*" )
+  )
     return proxy_5701;
 
   /* No match */
